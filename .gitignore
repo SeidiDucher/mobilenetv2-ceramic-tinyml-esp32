@@ -1,0 +1,22 @@
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+
+# Dataset local (imagens brutas)
+dados/raw/
+dados/treino/
+dados/teste/
+*.zip
+
+# Builds de firmware (PlatformIO / ESP-IDF / Arduino)
+.pio/
+build/
+sdkconfig.old
+
+# LaTeX temporários
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
