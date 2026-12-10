@@ -1,0 +1,26 @@
+# Experimentos de Treinamento
+
+Os experimentos foram conduzidos no **Edge Impulse Studio** com processamento em GPU.
+
+## Configuração da arquitetura e hiperparâmetros
+
+| Parâmetro | Valor utilizado |
+| :--- | :--- |
+| Arquitetura base | `MobileNetV2 96x96 0.35` |
+| Entrada | $96 \times 96$ píxeis, escala de cinza (9.216 atributos) |
+| Modo de redimensionamento | `Fit shortest axis` |
+| Camada densa final | 16 neurônios, `dropout = 0.1` |
+| Saída | 2 classes (`com_defeitos`, `sem_defeitos`) |
+| Otimizador | Adam |
+| Taxa de aprendizado | `0.0005` |
+| Ciclos de treinamento (*epochs*) | 20 |
+| *Data augmentation* no Studio | Desativado (aplicado previamente no treino via Roboflow) |
+| Quantização (PTQ) | `Float32` → `INT8` |
+
+## Validação interna (INT8)
+
+- **Acurácia:** 94,0%
+- **Loss:** 0,13
+- **F1-score ponderado:** 0,94 (97,5% de acerto em `com_defeitos` e 90,3% em `sem_defeitos`)
+
+![Treinamento MobileNetV2](../docs/imagens/treino_mobilenet.png)
